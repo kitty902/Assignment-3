@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spatial Patterns of NYC Restaurant Inspection Results &amp; Poverty Rates (2026)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <!-- Reading Progress Bar -->
+    <div class="w-full h-0.5 bg-slate-900">
+      <div id="scroll-progress" class="h-full bg-sky-500 transition-all duration-150" style="width: 0%"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Mobile Menu Toggle -->
+        <div class="flex items-center lg:hidden">
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Menu"
+            class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none focus:ring-2 focus:ring-sky-500 transition"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Desktop Section Links -->
+        <nav aria-label="StoryMap Sections" class="hidden lg:flex items-center space-x-1 overflow-x-auto">
+          <a href="#introduction" data-nav="introduction" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">Introduction</a>
+          <a href="#study-area" data-nav="study-area" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">Study Area</a>
+          <a href="#analysis" data-nav="analysis" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">Analysis</a>
+          <a href="#our-results" data-nav="our-results" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">Our Results</a>
+          <a href="#conclusion-policy" data-nav="conclusion-policy" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">Conclusion + Policy Suggestion</a>
+          <a href="#ethical-section" data-nav="ethical-section" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">Ethical Section</a>
+          <a href="#references" data-nav="references" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">References</a>
+        </nav>
+
+        <!-- Persistent External CTA Button: NYC ABCEats -->
+        <div class="flex items-center shrink-0 ml-auto lg:ml-0">
+          <a
+            href="https://a816-health.nyc.gov/ABCEatsRestaurants/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition"
+          >
+            <span>NYC ABCEats</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-2 pb-4 space-y-1">
+      <a href="#introduction" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">Introduction</a>
+      <a href="#study-area" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">Study Area</a>
+      <a href="#analysis" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">Analysis</a>
+      <a href="#our-results" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">Our Results</a>
+      <a href="#conclusion-policy" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">Conclusion + Policy Suggestion</a>
+      <a href="#ethical-section" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">Ethical Section</a>
+      <a href="#references" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800">References</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Opening Section -->
+    <section class="relative border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-8">
+          Spatial Patterns of NYC Restaurant Inspection Results &amp; Poverty Rates (2026)
+        </h1>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            With the holidays fast approaching, New York City projects to receive 8.1 million visitors across all five boroughs this season. There are as of 2025, approximately 17,619 restaurants across all boroughs, with Manhattan having the most: the total rounding to 6,418 and Staten Island containing the least with only 884. Restaurants, this season just like one of any other year, are expected to get busier, receiving an influx foreign customer. However, our study focuses on not just travellers but NYC residents residing below the poverty level. We hope to learn how spatial patterns of food inspection results compare to poverty rate per census tract across New York City during 2026. Currently we believe where the poverty rate is quite high, there will be higher critical inspection violations. Essentially, this study looks at whether those of extreme low-income households are more vulnerable or likely to consume unsanitary food at poorly operating restaurants. Knowledge from this research can inform policy by identifying areas with increased risks of consuming unsanitary food and who more likely is to consume such foods. This will also aid to critically evaluate the American Healthcare system.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Introduction -->
+    <section id="introduction" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Introduction
+        </h2>
+
+        <div class="space-y-6 text-base sm:text-lg text-slate-300 leading-relaxed">
+          <p>
+            Historically, restaurants did not operate under municipal surveillance. It was not until July 2010 when the New York City Department of Health and Mental Hygiene (DOHMH) implemented a new policy requiring food retails to post letter grades reflecting their operating sanitary condition infront of their window. The DOHMH also held and continues to maintain authority over temporarily closure when a restaurant consistently fails to meet proper sanitary standards. Upon implementation, Wong et al (2015) suggested there had been 5.3% drop in foodborne illness. Prior, approximately 11,0000 people every year reported to find themselves in a hospital due to illness like food poisoning. Certain literature denotes regions where low median income and visible minorities live are nearer to poorer operating food retail (mainly fast food) and being frequent consumers of such foods. We question whether these vulnerable communities are more likely to get sick and pay a costly a visit to the hospital while higher income non-visible minority communities are less likely to get sick and visit the emergency room thus saving on a large medical bill, that is unless they are insured.
+          </p>
+
+          <p>
+            The grading program runs on a points-based dual system which provides restaurant owners and staff an opportunity to improve sanitary conditions before regrading occurs. A re-inspection may occur a week later for restaurants that do not receive a perfect grade upon initial inspection. The higher the points, the more codes have been violated and the worser the sanitary conditions. The following are common codes the NYC health department assess food retails; basic food safety staff training, food store under adequate temperatures, control pest premotion conditions, protect food from contamination, maintenance of food/ non-food surface cleanliness as well as plumbing.
+          </p>
+
+          <p>
+            To maintain complete transparency, DOHMH publishes inspection results on the ABCeats website available to the public. This is to encourage the consumer to make informed decisions on where they choose to eat and is especially helpful to newcomers or foreign visitors. For the purpose of this research and to maintain accuracy, we source our main dataset from New York City Open Data whom which gathered and published data directly from the ABCeats website.
+          </p>
+        </div>
+
+        <!-- Verbatim Grade Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-5 shadow-md">
+            <p class="text-slate-200 text-base leading-relaxed">
+              Grade A: 0-13 points - Restaurants have met all standards and have accumulated non-critical points.
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-amber-500/30 rounded-2xl p-5 shadow-md">
+            <p class="text-slate-200 text-base leading-relaxed">
+              Grade B: 14-27 points - Upon re-inspection the initial score has accumulated up to this range, means restaurant will receive both “B” grade and a “Grade Pending card".
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-rose-500/30 rounded-2xl p-5 shadow-md">
+            <p class="text-slate-200 text-base leading-relaxed">
+              Grade C: 28+ points - Upon reinspection, restaurant receives both a “C” grade and a “Grade Pending” card. Restaurant have made several critical violations, subsequently is risky to eat at.
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-sky-500/30 rounded-2xl p-5 shadow-md">
+            <p class="text-slate-200 text-base leading-relaxed">
+              Grade Z: Pending; when restaurant awaits re-inspection and did not score between 0-14 points.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href="https://a816-health.nyc.gov/ABCEatsRestaurants/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-sky-400 border border-sky-500/40 transition"
+          >
+            <span>NYC ABCEats</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Study Area -->
+    <section id="study-area" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Narrative Column -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6 bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Study Area
+            </h2>
+            <div class="space-y-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+              <p>
+                Our study area is located in the United States of America (USA), specifically we focus on New York City located within the State of New York. Though much of our analysis occurs at the census tract level; in writing we refer to multiple tracts as a singular borough. These are government administered districts and are also known as Counties.
+              </p>
+              <p>
+                Our analysis uses the 2020 Census tract boundaries from NYC Department of Planning and are clipped at shoreline.
+              </p>
+            </div>
+          </div>
+
+          <!-- Visual Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg">
+              <button
+                type="button"
+                onclick="openLightbox('USA.jpg')"
+                aria-label="USA.jpg"
+                class="group relative block w-full rounded-xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <img
+                  src="USA.jpg"
+                  alt="USA.jpg"
+                  class="w-full h-auto object-contain rounded-xl transition duration-300 group-hover:opacity-95"
+                />
+                <span class="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/80 text-slate-200 border border-slate-700/80 opacity-85 group-hover:opacity-100 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg">
+              <button
+                type="button"
+                onclick="openLightbox('NYC_Borough.jpg')"
+                aria-label="NYC_Borough.jpg"
+                class="group relative block w-full rounded-xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <img
+                  src="NYC_Borough.jpg"
+                  alt="NYC_Borough.jpg"
+                  class="w-full h-auto object-contain rounded-xl transition duration-300 group-hover:opacity-95"
+                />
+                <span class="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/80 text-slate-200 border border-slate-700/80 opacity-85 group-hover:opacity-100 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Analysis -->
+    <section id="analysis" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Analysis
+        </h2>
+
+        <!-- Sub-block 1 -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900/50 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xl">
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-semibold text-white leading-snug">
+              % of Critical Violation Count across NYC Census Tracts, 2026
+            </h3>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+              Key findings: In 2026, restaurants within Staten Island received the most critical grades with inspection results indicating high percentage of poor operating restaurants.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <button
+              type="button"
+              onclick="openLightbox('Inspection.jpg')"
+              aria-label="Inspection.jpg"
+              class="group relative block w-full rounded-xl overflow-hidden bg-slate-950/60 border border-slate-800/80 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            >
+              <img
+                src="Inspection.jpg"
+                alt="Inspection.jpg"
+                class="w-full h-auto object-contain rounded-xl transition duration-300 group-hover:opacity-95"
+              />
+              <span class="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/80 text-slate-200 border border-slate-700/80 opacity-85 group-hover:opacity-100 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Sub-block 2 -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900/50 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xl">
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-semibold text-white leading-snug">
+              % of Individuals Below Poverty Level Across NYC Census Tracts, 2026
+            </h3>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+              Key findings: Bronx and Brooklyn both show to have the highest rate of individuals living below the poverty level.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <button
+              type="button"
+              onclick="openLightbox('Poverty.jpg')"
+              aria-label="Poverty.jpg"
+              class="group relative block w-full rounded-xl overflow-hidden bg-slate-950/60 border border-slate-800/80 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            >
+              <img
+                src="Poverty.jpg"
+                alt="Poverty.jpg"
+                class="w-full h-auto object-contain rounded-xl transition duration-300 group-hover:opacity-95"
+              />
+              <span class="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/80 text-slate-200 border border-slate-700/80 opacity-85 group-hover:opacity-100 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Sub-block 3 -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900/50 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xl">
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-semibold text-white leading-snug">
+              Bivariate comparison of Poverty Rate and Critical Violation Count across Census Tracts, 2026
+            </h3>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+              Key findings: Bronx and Brooklyn have high percentage of individuals who are below the poverty level and some tracts within those boroughs also have high rate of critical violations. Staten Island restaurants seem to perform poorly but poverty rate is low.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <button
+              type="button"
+              onclick="openLightbox('Bivariate.jpg')"
+              aria-label="Bivariate.jpg"
+              class="group relative block w-full rounded-xl overflow-hidden bg-slate-950/60 border border-slate-800/80 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            >
+              <img
+                src="Bivariate.jpg"
+                alt="Bivariate.jpg"
+                class="w-full h-auto object-contain rounded-xl transition duration-300 group-hover:opacity-95"
+              />
+              <span class="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/80 text-slate-200 border border-slate-700/80 opacity-85 group-hover:opacity-100 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Sub-block 4 -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900/50 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xl">
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-semibold text-white leading-snug">
+              Multivariate Clustering of Poverty Rate and Critical Violation across Census Tracts, 2026
+            </h3>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+              Key findings: Most of New York shows as having high critical inspection result count but low percentage of individuals below poverty level. While few tracts in bright yellow represent low count of critical violations but high rate of poverty. Restaurants within Bronx and Brooklyn perform better than those in high income counties despite large portion of individuals residing below poverty level.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <button
+              type="button"
+              onclick="openLightbox('Multivariate.jpg')"
+              aria-label="Multivariate.jpg"
+              class="group relative block w-full rounded-xl overflow-hidden bg-slate-950/60 border border-slate-800/80 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            >
+              <img
+                src="Multivariate.jpg"
+                alt="Multivariate.jpg"
+                class="w-full h-auto object-contain rounded-xl transition duration-300 group-hover:opacity-95"
+              />
+              <span class="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/80 text-slate-200 border border-slate-700/80 opacity-85 group-hover:opacity-100 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Sub-block 5 -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900/50 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xl">
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-semibold text-white leading-snug">
+              Poverty Rate Predicting Mean Inspection Score?
+            </h3>
+            <div class="space-y-3 text-base sm:text-lg text-slate-300 leading-relaxed">
+              <p>Key findings:</p>
+              <ul class="list-disc pl-5 space-y-2">
+                <li>A slight positive relationship was observed between the census tracts poverty rate and average restaurant inspection scores.</li>
+                <li>The p-value was 0.104, which is greater than the 0.05 significance level.</li>
+                <li>The R-squared value was 0.0043, which suggests that poverty rates only explain 0.43% of the variation in average inspection scores.</li>
+                <li>The regression analysis did not find sufficient evidence to establish a linear relationship between census tracts poverty rate and restaurant inspection scores.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <button
+              type="button"
+              onclick="openLightbox('Regression Analysis for Poverty .png')"
+              aria-label="Regression Analysis for Poverty .png"
+              class="group relative block w-full rounded-xl overflow-hidden bg-white border border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            >
+              <img
+                src="Regression Analysis for Poverty .png"
+                alt="Regression Analysis for Poverty .png"
+                class="w-full h-auto object-contain rounded-xl transition duration-300 group-hover:opacity-95"
+              />
+              <span class="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/85 text-slate-200 border border-slate-700/80 opacity-85 group-hover:opacity-100 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section: Our Results -->
+    <section id="our-results" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Our Results
+        </h2>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            The linear regression analysis produced a positive slope of 0.0196, suggesting that census tracts with higher poverty rates tend to have slightly higher average restaurant inspection scores. However, the p-value of 0.104 exceeds the 0.05 significance level, indicating that the observed relationship was not statistically significant. The R-squared value of 0.0043 further supports this result because it only explains 0.43% variation in the average inspection scores. Therefore, poverty rates alone have very little power on the restaurant inspection results. Although, the observed trend was positive, other socioeconomic factors may also contribute to the differences in restaurant inspection outcomes across census tracts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Conclusion + Policy Suggestion -->
+    <section id="conclusion-policy" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Conclusion + Policy Suggestion
+        </h2>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            Though our analysis proposes a weak relationship between percentage of individuals below the poverty level and inspection results within the tracts of New York City, there is still a slight pattern where poverty rate does seem to have poor operating restaurants. To prevent this from progressing further, we propose further investigation of other socioeconomic variables including language demographic/ barrier between staff within workplace or type of restaurant ownership (i.e., chain or independently owned). We do not believe there is enough evidence to suggest official policy change, however we encourage local community advisory boards within vulnerable communities; Bronx and Brooklyn to push consumers to actively check ABCEats site and report any violations they see occurring.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Ethical Section -->
+    <section id="ethical-section" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Ethical Section
+        </h2>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6 text-base sm:text-lg text-slate-300 leading-relaxed">
+          <p>
+            While spatial information on where critical inspection results have frequently occurred within the past year presented in this research could help inform consumers on consulting official inspection reports prior to retailed food consumption, it can negatively affect small businesses, be used as a predictor when presented without context, and does not even consider the homeless population. The study maintains full transparency by full disclosure of methods, sources, and datasets used. We clearly identify our intentions with this study which does not involve the use of deceptive techniques. With our assessment, we propose this study fully acknowledging the minimal but potential for intangible harm within certain communities and or geographic areas.
+          </p>
+
+          <p>
+            Our data consistently shows Staten Island performing worst during official food inspections across all five boroughs in New York City. However, our intention is not to say that all restaurants within the community receive low grading, but we realize our audience may universalize this knowledge and avoid those restaurants, damaging the reputations of smaller or more vulnerable businesses. Individuals may use our analysis as “proof” of reason for their sickness without considering other individualized factors. The research may also feed into the interests of developers which may promote this as a reason for restaurant closure and subsequently purchasing land.
+          </p>
+
+          <p>
+            The research itself examines only the year 2026 which is not enough to execute temporal analysis and predict future inspection gradings. Our analysis is of the past few months, so there is a possibility food retails examined in this study, have improved their sanitary conditions receiving a higher overall grading. Also, those individuals considered below the poverty level are those who have addresses, the homeless for example are not considered in this study and is a limitation of the dataset obtained from US Census Bureau.
+          </p>
+
+          <p>
+            To conclude, it is critical to understand the context behind our research as well as the New York City grading system. DOHMH, in their metadata reports, “thousands of restaurants start and go out of business within a year alone” which may not be included in the dataset. This for us means, the results of our analysis could change with time and must be updated frequently to avoid the spread of misinformation. Though, core grading system has not changed, polices regarding food safety have been added or amended to official sanitary inspection rules during the 2025-2026 period. Referencing this, we believe despite stricter food safety regulation, no major policies have come to affect our research (City of New York, n.d.). Cost inflation may perhaps play a role in restaurant turnover rate or maybe even employee turnover rate resulting in critical inspection results, however, we have no evidence denoting this.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: References -->
+    <section id="references" class="scroll-mt-20 py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          References
+        </h2>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <ul class="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed break-words">
+            <li class="pl-6 -indent-6">
+              City of New York. (n.d.). Food service establishment sanitary inspection requirements. Rules of the City of New York. <a href="https://rules.cityofnewyork.us/rule/food-service-establishment-sanitary-inspection-requirements/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://rules.cityofnewyork.us/rule/food-service-establishment-sanitary-inspection-requirements/</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              Wong, M. R., McKelvey, W., Ito, K., Schiff, C., Jacobson, J. B., &amp; Kass, D. (2015). Impact of a letter-grade program on restaurant sanitary conditions and diner behavior in New York City. American journal of public health, 105(3), e81-e87. <a href="https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2014.302404" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2014.302404</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              New York City Department of Health and Mental Hygiene. (2025). Letter grading for restaurants. <a href="https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              The Associated Press. (2010, July 28). NYC restaurants get graded on food safety. CBC News. <a href="https://www.cbc.ca/news/science/nyc-restaurants-get-graded-on-food-safety-1.922875" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://www.cbc.ca/news/science/nyc-restaurants-get-graded-on-food-safety-1.922875</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              Kwate, N. O. A., Yau, C. Y., Loh, J. M., &amp; Williams, D. (2009). Inequality in obesigenic environments: fast food density in New York City. Health &amp; place, 15(1), 364-373. <a href="https://www.sciencedirect.com/science/article/abs/pii/S1353829208000865" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://www.sciencedirect.com/science/article/abs/pii/S1353829208000865</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              Freeman, A. (2007). Fast Food: Oppression through Poor Nutrition. California Law Review, 95(6), 2221–2259. <a href="http://www.jstor.org/stable/20439143" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">http://www.jstor.org/stable/20439143</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              Richardson, A. S., Boone-Heinonen, J., Popkin, B. M., &amp; Gordon-Larsen, P. (2012). Are neighbourhood food resources distributed inequitably by income and race in the USA? Epidemiological findings across the urban spectrum. BMJ open, 2(2), e000698. <a href="https://bmjopen.bmj.com/content/2/2/e000698.short" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://bmjopen.bmj.com/content/2/2/e000698.short</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              Boroughs of New York City. (n.d.). In Wikipedia. Retrieved December 11, 2026, from <a href="https://en.wikipedia.org/wiki/Boroughs_of_New_York_City" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://en.wikipedia.org/wiki/Boroughs_of_New_York_City</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              Campbell, T. (2025, March 12). How many restaurants are in New York City - Report. Snappy. <a href="https://gosnappy.io/blog/how-many-restaurants-in-nyc/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://gosnappy.io/blog/how-many-restaurants-in-nyc/</a>
+            </li>
+            <li class="pl-6 -indent-6">
+              New York City Tourism + Conventions. (2026, August 25). NYC Tourism + Conventions invites global travelers to New York City for 2026 holiday season [Press release]. <a href="https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Resolution Image Lightbox Modal -->
+  <div
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+  >
+    <button
+      id="lightbox-close"
+      type="button"
+      aria-label="Close"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 transition"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="max-w-6xl max-h-[90vh] flex items-center justify-center">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-w-full max-h-[88vh] w-auto h-auto object-contain rounded-xl shadow-2xl border border-slate-800"
+      />
+    </div>
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Reading progress bar and active section highlight
+    const progressBar = document.getElementById('scroll-progress');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateScrollState() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = scrollPercent + '%';
+
+      let currentId = '';
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 140;
+        if (scrollTop >= sectionTop) {
+          currentId = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const target = link.getAttribute('data-nav');
+        if (target === currentId) {
+          link.classList.add('bg-slate-800', 'text-sky-400');
+          link.classList.remove('text-slate-300');
+        } else {
+          link.classList.remove('bg-slate-800', 'text-sky-400');
+          link.classList.add('text-slate-300');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('load', updateScrollState);
+
+    // Lightbox modal logic
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxImg.alt = src;
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
